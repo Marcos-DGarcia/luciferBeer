@@ -1,4 +1,5 @@
 // src/app/(app)/layout.tsx
+
 import { redirect } from 'next/navigation'
 import ClientProviders from '@/components/ClientProviders'
 import Sidebar from '@/components/Sidebar'
@@ -14,8 +15,8 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   return (
     <ClientProviders>
       <div style={{ display: 'grid', gridTemplateColumns: '240px 1fr', minHeight: '100vh' }}>
-        <Sidebar rol={rol} nombre={nombre} />
-        <div style={{ background: '#f8fafc' }}>{children}</div>
+        <Sidebar  rol={rol} nombre={nombre} />
+        <div className='main-mesa-grid'>{children}</div>
       </div>
     </ClientProviders>
   )

@@ -2,15 +2,18 @@
 import { redirect, notFound } from 'next/navigation'
 import { getSessionAndProfile } from '@/lib/session'
 import MesaDetail from '@/components/pos/MesaDetail'
-import FullscreenButton from '@/components/pos/fullscreenButton' // tu import en minúscula
+import FullscreenButton from '@/components/pos/fullscreenButton'
 
-type Params = { id?: string }
+export default async function MesaDetailPage({
+  params,
+}: {
+  params: Promise<{ id: string }>
+}) {
+  const { id: rawId } = await params
 
-export default async function MesaDetailPage({ params }: { params: Params }) {
   const { session } = await getSessionAndProfile()
   if (!session) redirect('/login')
 
-  const rawId = params?.id
   if (!rawId) return notFound()
 
   // por si el id viniera encodeado
@@ -32,7 +35,12 @@ export default async function MesaDetailPage({ params }: { params: Params }) {
 
 const styles: Record<string, React.CSSProperties> = {
   container: { padding: 16 },
-  header: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12 },
+  header: {
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginBottom: 12,
+  },
   title: { margin: 0, fontSize: 22 },
   headerActions: { display: 'flex', gap: 8 },
 }

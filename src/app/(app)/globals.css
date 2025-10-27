@@ -1,0 +1,30 @@
+
+:root {
+  --bg: #f6f8fb;
+  --text: #0f172a;
+  --muted: #475569;
+  --card: #ffffff;
+  --border: #e2e8f0;
+  --accent: #111827;
+}
+
+
+/* fondos/textos */
+html, body { background: var(--bg); color: var(--text); }
+
+/* tabla cómoda con header sticky */
+table { width: 100%; border-collapse: separate; border-spacing: 0; }
+thead th {
+  position: sticky; top: 0; z-index: 1;
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+  text-align: left; padding: 8px 10px; font-weight: 600;
+}
+tbody td { padding: 8px 10px; border-bottom: 1px solid var(--border); }
+tbody tr:nth-child(2n) { background: #fafafa; }
+
+/* colapsar sidebar: mantenemos la primera columna en 0px, NO display:none */
+body.collapse-sidebar #app-shell { --sb: 0px; }
+.sidebar { overflow: hidden; }
+
+

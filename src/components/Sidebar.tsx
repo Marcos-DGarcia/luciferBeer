@@ -1,5 +1,7 @@
 'use client'
 import Link from 'next/link'
+import Image from 'next/image'
+import logo from '@/assets/logo-lucifer-beer.png'
 import { usePathname } from 'next/navigation'
 import { supabase } from '@/lib/supabaseClient'
 
@@ -41,9 +43,19 @@ export default function Sidebar({ rol, nombre }: { rol: string; nombre: string }
   )
 
   return (
-    <aside style={{ background: '#fff', borderRight: '1px solid #e2e8f0', padding: 16 }}>
+    <aside className='side-navbar' style={{ background: '#fff', borderRight: '1px solid #e2e8f0', padding: 16 }}>
       <div style={{ display: 'grid', gap: 6, marginBottom: 12 }}>
-        <div style={{ fontWeight: 800 }}>luciferBeer</div>
+        <div style={{ paddingBottom: '25px'}}>
+          <Image
+            src={logo}
+            alt="Lucifer Beer"
+            width={180}
+            height={125}
+            style={{ display: 'block', textAlign: 'center', margin: '0 auto' }}
+            priority={true} 
+          />
+        <div className='logo-text'>Lucifer Beer</div>
+        </div>
         <div style={{ fontSize: 12, color: '#64748b' }}>Hola, {nombre}</div>
       </div>
       <nav style={{ display: 'grid', gap: 6 }}>

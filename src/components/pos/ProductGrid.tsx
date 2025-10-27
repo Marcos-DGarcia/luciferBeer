@@ -101,7 +101,7 @@ export default function ProductGrid({
       {loading ? (
         <div style={{ padding: 12 }}>Cargando productos…</div>
       ) : (
-        <div style={{ display: 'flex', gap: 16 }}>
+        <div  style={{ display: 'flex', gap: 16 }}>
           <aside style={styles.aside}>
             <strong>Categorías</strong>
             <ul style={{ listStyle: 'none', padding: 0, marginTop: 8 }}>
@@ -124,7 +124,7 @@ export default function ProductGrid({
           </aside>
           <section style={styles.grid}>
             {filtered.map(p => (
-              <div key={p.id} style={styles.card}>
+              <div key={p.id} className='card-main-product' style={styles.card}>
                 <div style={{ fontWeight: 600 }}>{p.nombre}</div>
                 <div style={{ fontSize: 12, color: '#4b5563' }}>
                   IVA {Number(p.tasa_iva || 0)}% · {p.tipo?.toUpperCase()}

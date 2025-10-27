@@ -1,3 +1,7 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
 :root {
   --bg: #f6f8fb;
   --text: #0f172a;
@@ -7,8 +11,20 @@
   --accent: #111827;
 }
 
+/* ---> Fuentes de Texto <--- */
+
+@font-face {
+  font-family: luciferBeerFont;
+  src: url('/fonts/Creepster-Regular.ttf') format('truetype');
+}
+
 /* fondos/textos */
-html, body { background: var(--bg); color: var(--text); }
+html, body { 
+  background: linear-gradient(#e0e0e0, #b1b0b0); /* <---------- Fondo total <--------- */
+  font-family: sans-serif;
+  color: var(--text);
+  overflow-y: hidden;
+}
 
 /* tabla cómoda con header sticky */
 table { width: 100%; border-collapse: separate; border-spacing: 0; }
@@ -21,6 +37,136 @@ thead th {
 tbody td { padding: 8px 10px; border-bottom: 1px solid var(--border); }
 tbody tr:nth-child(2n) { background: #fafafa; }
 
-/* colapsar sidebar: mantenemos la primera columna en 0px, NO display:none */
-body.collapse-sidebar #app-shell { --sb: 0px; }
-.sidebar { overflow: hidden; }
+/* --> Estilos para la SIDEBAR <-- */
+
+  /* colapsar sidebar: mantenemos la primera columna en 0px, NO display:none */
+  body.collapse-sidebar #app-shell { --sb: 0px; }
+  .sidebar { overflow: hidden; }
+
+.logo-text {
+  font-family: luciferBeerFont !important;
+  font-size: 24px;
+  font-weight: 600;
+  color: #000000;
+  text-align: center;
+}
+
+.side-navbar {
+  max-height: 93vh;
+  border-radius: 10px !important;
+  filter: drop-shadow(0 4px 10px rgba(0,0,0,0.15));
+  z-index: 10;
+}
+
+.title-op {
+  
+}
+
+/* --> Estilos para la GRID de "/mesas" <-- */
+.main-mesa-grid {
+  background-color: transparent;
+}
+
+.main-mesa-card {
+  margin-right: 25px;
+  box-shadow: 0 0 10px 2px rgba(0, 0, 0, 0.15);
+  transition: box-shadow 0.3s ease;
+}
+
+  .main-mesa-card:hover {
+    box-shadow: 0 0 20px 2px rgba(0, 0, 0, 0.25);
+  }
+
+.mesa-aside-right {
+  background-color: white;
+  box-shadow: 0 0 10px 2px rgba(0, 0, 0, 0.15);
+}
+
+/* --> Estilos para ProductGrid <-- */
+.main-product-grid {
+  background-color: white;
+  box-shadow: 0 0 10px 2px rgba(0, 0, 0, 0.15);
+}
+
+.card-main-product {
+  margin: 5px;
+  box-shadow: 0 0 15px 2px rgba(0, 0, 0, 0.15);
+}
+
+/* ======== IMPRESIÓN DE TICKETS ======== */
+@media print {
+  /* --- Configuración del papel --- */
+  @page {
+    size: 80mm auto;
+    margin: 0;
+  }
+
+  html, body {
+    width: 80mm;
+    margin: 0;
+    padding: 0;
+    background: white;
+  }
+
+  /* --- Oculta todo lo que no sea el ticket --- */
+  .no-print,
+  header,
+  nav,
+  aside,
+  footer,
+  .app-shell,
+  .topBar,
+  .leftCol,
+  .rightCol,
+  .btn,
+  .btnPrimary {
+    display: none !important;
+  }
+
+  /* --- Contenedor principal del ticket --- */
+  #ticket-root {
+    display: block !important;
+    width: 80mm;
+    padding: 0;
+    margin: 0;
+    font-family: monospace;
+    font-size: 12px;
+    line-height: 1.4;
+  }
+
+  /* --- Ajustes tipográficos del ticket --- */
+  #ticket-root h2,
+  #ticket-root h3,
+  #ticket-root h4 {
+    margin: 0;
+    font-weight: bold;
+    text-align: center;
+  }
+
+  #ticket-root table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  #ticket-root th,
+  #ticket-root td {
+    text-align: left;
+    padding: 2px 0;
+  }
+
+  #ticket-root hr {
+    border: none;
+    border-top: 1px dashed #000;
+    margin: 4px 0;
+  }
+
+  /* --- Simulación de corte de papel --- */
+  #ticket-root::after {
+    content: "----------------------------------------";
+    display: block;
+    margin-top: 6px;
+    text-align: center;
+  }
+}
+
+/* ======== FINAL DE IMPRESIÓN DE TICKETS ======== */
